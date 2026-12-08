@@ -1,397 +1,501 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>قصص مملكة الحكايات</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Tahoma", "Arial", sans-serif;
-      background: #fdf8ff;
-      color: #222;
-    }
-    header {
-      background: #5b2d90;
-      color: #fff;
-      text-align: center;
-      padding: 20px 12px;
-    }
-    header h1 { margin: 0 0 6px; font-size: 1.9rem; }
-    header a { color: #ffd98a; font-size: 1rem; }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      padding: 16px;
-    }
-    .btn {
-      min-height: 48px;
-      min-width: 48px;
-      padding: 10px 16px;
-      font-size: 1.1rem;
-      font-family: inherit;
-      border: 2px solid #5b2d90;
-      border-radius: 12px;
-      background: #fff;
-      color: #5b2d90;
-      cursor: pointer;
-    }
-    .btn:hover { background: #efe4ff; }
-    .btn:focus-visible { outline: 4px solid #ff7a59; outline-offset: 2px; }
-    .btn.active { background: #5b2d90; color: #fff; }
-    select.btn { font-size: 1rem; }
-    .status {
-      text-align: center;
-      font-size: 1.1rem;
-      min-height: 1.6em;
-      color: #5b2d90;
-      padding: 0 12px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قصص مملكة الحكايات</title>
 
-    /* ===== شبكة القصص ===== */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 18px;
-      padding: 16px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .card {
-      background: #fff;
-      border-radius: 18px;
-      overflow: hidden;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      border: 3px solid transparent;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,0.15); }
-    .card:focus-visible { outline: 4px solid #ff7a59; outline-offset: 2px; }
-    .card.last { border-color: #ff7a59; }
-    .card h2 { font-size: 1.15rem; margin: 10px 8px 6px; color: #5b2d90; }
-    .age-badge {
-      display: inline-block;
-      font-size: 0.9rem;
-      background: #ffe9a8;
-      border-radius: 10px;
-      padding: 2px 10px;
-      margin-bottom: 12px;
-    }
+<style>
+*{box-sizing:border-box}
 
-    /* ===== الرسمة التي تعبّر عن كل قصة ===== */
-    .art {
-      height: 170px;
-      background-repeat: no-repeat;
-      background-position: center bottom;
-      background-size: contain;
-    }
-    .art[data-theme="meadow"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><circle cx='240' cy='60' r='35' fill='gold'/><path d='M0 300 Q100 240 200 300 T300 300 V400 H0Z' fill='green'/><path d='M0 340 Q150 300 300 340 V400 H0Z' fill='darkgreen'/><path d='M150 300 L170 230 L190 300Z' fill='orange'/><path d='M140 300 L150 260 L160 300Z' fill='limegreen'/><ellipse cx='80' cy='300' rx='18' ry='30' fill='white'/></svg>"), linear-gradient(180deg, #e8f5e9, #fff9c4); }
-    .art[data-theme="sky"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><circle cx='70' cy='70' r='45' fill='orange'/><path d='M200 40 A40 40 0 1 0 240 100 A30 30 0 1 1 200 40Z' fill='silver'/><ellipse cx='150' cy='200' rx='60' ry='25' fill='white'/><ellipse cx='220' cy='240' rx='45' ry='20' fill='white'/><ellipse cx='90' cy='270' rx='50' ry='22' fill='white'/></svg>"), linear-gradient(180deg, #bbdefb, #fff59d); }
-    .art[data-theme="forest"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><path d='M30 380 L60 200 L90 380Z' fill='darkgreen'/><path d='M120 380 L150 170 L180 380Z' fill='green'/><path d='M210 380 L240 210 L270 380Z' fill='darkgreen'/><rect x='55' y='360' width='10' height='30' fill='saddlebrown'/><rect x='145' y='360' width='10' height='30' fill='saddlebrown'/><ellipse cx='260' cy='110' rx='30' ry='15' fill='gray'/><circle cx='80' cy='260' r='10' fill='brown'/></svg>"), linear-gradient(180deg, #c8e6c9, #66bb6a); }
-    .art[data-theme="garden"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><circle cx='60' cy='340' r='18' fill='hotpink'/><circle cx='120' cy='360' r='18' fill='pink'/><circle cx='200' cy='345' r='18' fill='hotpink'/><rect x='58' y='350' width='4' height='50' fill='green'/><rect x='198' y='355' width='4' height='45' fill='green'/><path d='M150 60 L165 30 L180 60 L165 90Z' fill='magenta'/><path d='M120 60 L150 45 L150 75Z' fill='violet'/><path d='M180 60 L210 45 L210 75Z' fill='violet'/><circle cx='165' cy='60' r='6' fill='gold'/></svg>"), linear-gradient(180deg, #fce4ec, #c8e6c9); }
-    .art[data-theme="rain"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><ellipse cx='150' cy='80' rx='90' ry='40' fill='gray'/><ellipse cx='100' cy='95' rx='50' ry='30' fill='darkgray'/><ellipse cx='200' cy='95' rx='50' ry='30' fill='darkgray'/><g stroke='dodgerblue' stroke-width='4'><line x1='60' y1='160' x2='50' y2='190'/><line x1='110' y1='170' x2='100' y2='200'/><line x1='160' y1='160' x2='150' y2='190'/><line x1='210' y1='175' x2='200' y2='205'/><line x1='85' y1='230' x2='75' y2='260'/><line x1='185' y1='240' x2='175' y2='270'/></g><path d='M120 400 L150 330 L180 400Z' fill='gold'/></svg>"), linear-gradient(180deg, #cfd8dc, #e3f2fd); }
-    .art[data-theme="night"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><path d='M230 50 A40 40 0 1 0 270 110 A32 32 0 1 1 230 50Z' fill='khaki'/><circle cx='40' cy='40' r='2' fill='white'/><circle cx='120' cy='80' r='2' fill='white'/><circle cx='80' cy='150' r='2' fill='white'/><circle cx='260' cy='200' r='2' fill='white'/><circle cx='30' cy='220' r='2' fill='white'/><ellipse cx='150' cy='300' rx='60' ry='70' fill='saddlebrown'/><circle cx='130' cy='270' r='14' fill='khaki'/><circle cx='170' cy='270' r='14' fill='khaki'/><path d='M150 285 L160 300 L140 300Z' fill='orange'/></svg>"), linear-gradient(180deg, #1a237e, #4a148c); }
-    .art[data-theme="space"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><circle cx='40' cy='50' r='2' fill='white'/><circle cx='250' cy='40' r='2' fill='white'/><circle cx='220' cy='150' r='2' fill='white'/><circle cx='50' cy='200' r='2' fill='white'/><circle cx='260' cy='260' r='2' fill='white'/><circle cx='220' cy='80' r='40' fill='peru'/><path d='M130 330 L150 180 L170 330Z' fill='silver'/><path d='M130 280 L100 330 L130 330Z' fill='red'/><path d='M170 280 L200 330 L170 330Z' fill='red'/><circle cx='150' cy='230' r='12' fill='skyblue'/><path d='M140 330 L150 370 L160 330Z' fill='orange'/></svg>"), linear-gradient(180deg, #0d1b4c, #283593); }
-    .art[data-theme="castle"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect x='60' y='180' width='180' height='220' fill='slateblue'/><rect x='40' y='150' width='40' height='250' fill='mediumpurple'/><rect x='220' y='150' width='40' height='250' fill='mediumpurple'/><rect x='130' y='250' width='40' height='150' fill='indigo'/><rect x='80' y='230' width='30' height='40' fill='white'/><rect x='190' y='230' width='30' height='40' fill='white'/><rect x='70' y='320' width='22' height='30' fill='tomato'/><rect x='100' y='320' width='22' height='30' fill='gold'/><rect x='190' y='320' width='22' height='30' fill='green'/><path d='M40 150 L60 110 L80 150Z' fill='gold'/><path d='M220 150 L240 110 L260 150Z' fill='gold'/></svg>"), linear-gradient(180deg, #f3e5f5, #d1c4e9); }
-    .art[data-theme="road"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><path d='M0 300 Q150 340 300 300 V400 H0Z' fill='tan'/><path d='M0 330 Q150 370 300 330' stroke='white' stroke-width='3' stroke-dasharray='12 10' fill='none'/><ellipse cx='70' cy='300' rx='40' ry='25' fill='darkgreen'/><circle cx='55' cy='285' r='8' fill='saddlebrown'/><ellipse cx='230' cy='300' rx='30' ry='18' fill='peru'/><circle cx='220' cy='270' r='12' fill='white'/><ellipse cx='225' cy='290' rx='6' ry='12' fill='white'/><circle cx='250' cy='80' r='30' fill='gold'/></svg>"), linear-gradient(180deg, #fff8e1, #ffe082); }
-    .art[data-theme="tree"] { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect x='135' y='230' width='30' height='170' fill='saddlebrown'/><circle cx='150' cy='170' r='90' fill='forestgreen'/><circle cx='100' cy='200' r='40' fill='green'/><circle cx='200' cy='200' r='40' fill='green'/><circle cx='120' cy='140' r='8' fill='red'/><circle cx='180' cy='160' r='8' fill='red'/><circle cx='150' cy='120' r='8' fill='orange'/><circle cx='70' cy='360' r='12' fill='gold'/><circle cx='230' cy='370' r='12' fill='gold'/></svg>"), linear-gradient(180deg, #fff3e0, #a5d6a7); }
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#fdf8ff;
+  color:#222;
+}
 
-    /* ===== نافذة القراءة ===== */
-    .reader {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 10, 50, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      z-index: 10;
-    }
-    .reader.open { display: flex; }
-    .reader-box {
-      background: #fff;
-      border-radius: 18px;
-      width: 100%;
-      max-width: 680px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 20px;
-      position: relative;
-      text-align: center;
-    }
-    .reader-box h2 { color: #5b2d90; margin: 12px 0 8px; font-size: 1.5rem; }
-    .reader-box .art { border-radius: 14px; height: 160px; }
-    .reader-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0 4px; }
-    .play-btn { min-height: 56px; font-size: 1.2rem; width: 100%; max-width: 360px; }
-    .reader-text { font-size: 1.2rem; line-height: 2; text-align: right; margin: 16px 0; }
-    .reader-text.big { font-size: 1.4rem; }
-    .close-btn { position: absolute; top: 12px; left: 12px; }
-  </style>
+header{
+  background:#5b2d90;
+  color:#fff;
+  text-align:center;
+  padding:20px 12px;
+}
+
+header h1{margin:0 0 6px;font-size:1.9rem}
+header a{color:#ffd98a;font-size:1rem}
+
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  padding:16px;
+}
+
+.btn{
+  min-height:48px;
+  min-width:48px;
+  padding:10px 16px;
+  font-size:1.1rem;
+  font-family:inherit;
+  border:2px solid #5b2d90;
+  border-radius:12px;
+  background:#fff;
+  color:#5b2d90;
+  cursor:pointer;
+}
+
+.btn:hover{background:#efe4ff}
+.btn:focus-visible{outline:4px solid #ff7a59;outline-offset:2px}
+.btn.active{background:#5b2d90;color:#fff}
+
+.status{
+  text-align:center;
+  font-size:1.1rem;
+  min-height:1.6em;
+  color:#5b2d90;
+  padding:0 12px;
+}
+
+/* شبكة القصص */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:18px;
+  padding:16px;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+  border:3px solid transparent;
+  cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+.card:focus-visible{outline:4px solid #ff7a59;outline-offset:2px}
+.card.last{border-color:#ff7a59}
+
+.card h2{
+  font-size:1.15rem;
+  margin:10px 8px 6px;
+  color:#5b2d90;
+}
+
+.age-badge{
+  display:inline-block;
+  font-size:.9rem;
+  background:#ffe9a8;
+  border-radius:10px;
+  padding:2px 10px;
+  margin-bottom:12px;
+}
+
+/* صور القصص */
+.art{
+  height:170px;
+  width:100%;
+  overflow:hidden;
+  background:#eee4f8;
+}
+
+.art img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+}
+
+/* نافذة القراءة */
+.reader{
+  position:fixed;
+  inset:0;
+  background:rgba(30,10,50,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  z-index:10;
+}
+
+.reader.open{display:flex}
+
+.reader-box{
+  background:#fff;
+  border-radius:18px;
+  width:100%;
+  max-width:680px;
+  max-height:92vh;
+  overflow-y:auto;
+  padding:20px;
+  position:relative;
+  text-align:center;
+}
+
+.reader-box h2{
+  color:#5b2d90;
+  margin:12px 0 8px;
+  font-size:1.5rem;
+}
+
+.reader-box .art{
+  border-radius:14px;
+  height:220px;
+}
+
+.reader-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin:8px 0 4px;
+}
+
+.play-btn{
+  min-height:56px;
+  font-size:1.2rem;
+  width:100%;
+  max-width:360px;
+}
+
+.reader-text{
+  font-size:1.2rem;
+  line-height:2;
+  text-align:right;
+  margin:16px 0;
+}
+
+.close-btn{
+  position:absolute;
+  top:12px;
+  left:12px;
+  z-index:2;
+}
+
+@media(max-width:400px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card h2{font-size:1rem}
+  .reader-box{padding:14px}
+  .reader-text{font-size:1.1rem}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>قصص مملكة الحكايات</h1>
-    <a href="index.html">⬅ الصفحة الرئيسية</a>
-  </header>
 
-  <div class="toolbar">
-    <button class="btn age-filter" data-age="young" aria-pressed="false">3 - 6 سنوات</button>
-    <button class="btn age-filter" data-age="older" aria-pressed="false">7 - 13 سنة</button>
-    <button class="btn" id="fontBtn">🔠 تكبير الخط</button>
-    <select id="voiceSelect" class="btn" aria-label="اختر الصوت"></select>
+<header>
+  <h1>📚 قصص مملكة الحكايات</h1>
+  <a href="index.html">⬅ الصفحة الرئيسية</a>
+</header>
+
+<div class="toolbar">
+  <button class="btn age-filter" data-age="young" aria-pressed="false">3 - 6 سنوات</button>
+  <button class="btn age-filter" data-age="older" aria-pressed="false">7 - 13 سنة</button>
+</div>
+
+<div class="toolbar">
+  <button class="btn" id="pauseBtn">⏸ إيقاف مؤقت</button>
+  <button class="btn" id="resumeBtn">▶ استئناف</button>
+  <button class="btn" id="stopBtn">⏹ إيقاف</button>
+</div>
+
+<p class="status" id="status" role="status" aria-live="polite"></p>
+
+<section class="grid" id="grid"></section>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true">
+  <div class="reader-box" id="readerBox"></div>
+</div>
+
+<script>
+const stories = [
+{
+emoji:"🐰",
+image:"images/rabbit-carrot.jpg",
+age:"young",
+title:"الأرنب الصغير والجزرة",
+text:"كان يا ما كان، في غابة خضراء واسعة، يعيش أرنب صغير اسمه فلفل. كان فلفل يحب الجزر أكثر من أي شيء في العالم. في أحد الصباحات المشمسة، استيقظ فلفل وقرر أن يذهب إلى الحقل البعيد ليبحث عن أجمل جزرة. مشى فلفل طويلاً بين الزهور والأشجار، وكان يقفز فرحاً كلما رأى لوناً برتقالياً في الأرض. وفي الطريق التقى بالسنجابة سلوى التي قالت له: هل تبحث عن الجزر يا فلفل؟ ضحك الأرنب وقال نعم، فأشارت السنجابة نحو حقل كبير مليء بالجزر. وصل فلفل إلى الحقل ووجد جزرة كبيرة ولامعة، فجرها بحذر وشكر السنجابة. ومن يومها تعلم فلفل أن الصديق الطيب يدل صاحبه على الخير دائماً."
+},
+{
+emoji:"🌞",
+image:"images/sun-moon.jpg",
+age:"young",
+title:"الشمس والقمر يتحدثان",
+text:"في يوم من الأيام، التقت الشمس بالقمر في السماء الواسعة. قالت الشمس بفرح: صباح الخير أيها القمر الجميل! ابتسم القمر وقال: صباح النور يا شمس، أراك دائماً تشرقين وتضيئين الدنيا. ضحكت الشمس وقالت: وأنت تأتي في الليل لتحرس الأطفال وهم نائمون. تبادلا الحكايات عن الناس والحيوانات والأشجار. قال القمر إنه يحب مراقبة الأطفال وهم يحلمون بأحلامهم الجميلة. وقالت الشمس إنها تحب رؤية الأطفال يلعبون في الحدائق تحت أشعتها الدافئة. ثم قررا أن يبقى كل منهما في وقته، فلا يتعب أحدهما الآخر. وهكذا يتعاون النور والظلام ليجعلا العالم مكاناً جميلاً لكل الناس."
+},
+{
+emoji:"🐘",
+image:"images/elephant.jpg",
+age:"young",
+title:"الفيل الكبير الطيب",
+text:"عاش في إحدى الغابات فيل كبير اسمه بندق، وكان جسمه ضخماً لكن قلبه أكبر منه بكثير. كل صباح كان بندق يمشي بين أصدقائه ليسألهم إن كانوا يحتاجون إلى مساعدة. في يوم حار، جاء السنجاب الصغير يبكي لأن حقيبته المليئة بالجوز ثقيلة جداً ولا يستطيع حملها إلى بيته. ابتسم بندق وقال لا تقلق، سأحملها لك بخرطومي. وصلا معاً إلى بيت السنجاب، ففرح الصغير وقدم لبندق حبة جوز كبيرة شكراً له. بعد قليل جاء القرد يبحث عن كرته التي ضاعت بين الشجر، فساعده بندق في إيجادها بسرعة. عرف الجميع أن المساعدة لا تحتاج إلى قوة كبيرة، بل تحتاج إلى قلب يحب الآخرين."
+},
+{
+emoji:"🐱",
+image:"images/cat.jpg",
+age:"young",
+title:"القطة الشجاعة لولو",
+text:"كانت القطة لولو صغيرة الحجم، لكنها كانت شجاعة جداً. كانت تحب أن تتسلق الأشجار وتكتشف الأماكن الجديدة في الحديقة. في صباح مشمس، لاحظت لولو فراشة ملونة جميلة تطير حولها، فتبعتها بخفة حتى وصلت إلى شجرة عالية. وبينما كانت الفراشة تحلق بين الأغصان، علقت أجنحتها في غصن رفيع ولم تستطع الطيران. نظرت لولو إلى الأعلى وقالت في نفسها: لا تخافي يا فراشة، سأساعدك. تسلقت الشجرة ببطء وحذر، وأمسكت الغصن بمخالبها الصغيرة، ثم فكّت الفراشة برفق. طارت الفراشة فرحة وحلقت حول لولو تشكرها. ومنذ ذلك اليوم عرف الجميع في الحديقة أن الشجاعة الحقيقية هي أن تساعد من يحتاجك، حتى وأنت خائف قليلاً."
+},
+{
+emoji:"🌧️",
+image:"images/rain.jpg",
+age:"young",
+title:"المطر الصديق",
+text:"في صباح غائم، نظرت ريمة من النافذة فرأت السماء رمادية والغيوم تتحرك ببطء. فجأة بدأت قطرات صغيرة تنزل على الأرض، فصفّقت ريمة بيديها وقالت لأمها: انظري يا أمي، المطر جاء أخيراً! خرجت ريمة إلى الحديقة مع أمها، ولبست معطفها الأصفر ومعها مظلتها الملونة. كانت قطرات المطر تلمس الزهور فتصبح أكثر إشراقاً، وتملأ الحفر الصغيرة بالماء العذب. قالت الأم إن المطر يساعد الأشجار على النمو، ويروي العصافير الصغيرة التي تعطش في الصيف. وقفت ريمة تحت المطر تتأمل الألوان الجميلة التي ظهرت في السماء بعد توقفه. وأدركت أن المطر ليس مزعجاً كما كانت تظن، بل هو صديق يجعل العالم جميلاً ومليئاً بالحياة."
+},
+{
+emoji:"🦉",
+image:"images/owl-forest.jpg",
+age:"older",
+title:"البومة الحكيمة في الغابة",
+text:"في غابة هادئة تقع خلف الجبل الأخضر، عاشت بومة حكيمة اسمها نورة، وكانت تعرف إجابة كل سؤال يطرحه الحيوانات الصغيرة. ذات مساء، جاء الأرنب والسلحفاة والعصفور الصغير إلى شجرتها الكبيرة، وقال العصفور بقلق: أيتها البومة، تشاجر أصدقاؤنا اليوم بسبب لعبة صغيرة، ولا نعرف كيف نعيد الصفاء بينهم. أغمضت نورة عينيها للحظة ثم فتحتهما وقالت: الصداقة مثل بذرة صغيرة، تحتاج إلى الماء والصبر لتنمو. الصديق الحقيقي هو من يعتذر عندما يخطئ، ومن يسامح عندما يُخطأ إليه. ذهب الحيوانات الصغيرة إلى الحقل ليتحدثوا معاً بهدوء، واعتذر كل واحد منهم للآخر. وقبل أن يغيب القمر، كانوا يضحكون معاً تحت الشجرة الكبيرة، وقد عادت المحبة بينهم أقوى من قبل."
+},
+{
+emoji:"🚀",
+image:"images/yassin-moon.jpg",
+age:"older",
+title:"رحلة ياسين إلى القمر",
+text:"حلم ياسين منذ صغره بأن يصبح رائد فضاء يطير نحو النجوم. كان يقضي ساعات طويلة في غرفته يقرأ عن الكواكب والمجرات، ويرسم صواريخ على الأوراق. في أحد الأيام، قرر أن يصنع صاروخاً حقيقياً من الكرتون والأنابيب الفارغة، واستعان بجده الذي كان يعرف الكثير عن الأشياء القديمة. عمل ياسين مع جده لأسابيع، يقص الكرتون ويلون الأجنحة ويثبت النوافذ الصغيرة. وفي المساء الذي انتهى فيه الصاروخ، جلس ياسين على سطح المنزل ينظر إلى القمر المنير. قال له جده: الحلم يبدأ بخطوة صغيرة على الأرض، ثم يكبر مع كل محاولة. ابتسم ياسين وأغمض عينيه، وتخيل نفسه يسبح بين النجوم، ويرسل التحية إلى الأرض. وتعلم أن الاجتهاد والصبر هما الوقود الحقيقي لأي رحلة، مهما كانت بعيدة."
+},
+{
+emoji:"🏰",
+image:"images/castle-books.jpg",
+age:"older",
+title:"قلعة الكتب والأميرة لينا",
+text:"في مملكة بعيدة، كانت هناك قلعة عجيبة مليئة بالكتب من كل الألوان والأحجام. كانت كل غرفة فيها تحمل كتباً عن موضوع مختلف، فغرفة للحكايات، وغرفة للعلوم، وغرفة للرحلات حول العالم. عاشت في تلك القلعة أميرة صغيرة اسمها لينا، وكانت تحب القراءة أكثر من اللعب. لكنها لاحظت أن كثيراً من أطفال المملكة لا يعرفون القراءة جيداً، فقررت أن تشاركهم ما تعلمته. بدأت لينا تقرأ لهم كل أسبوع كتاباً جديداً في الحديقة الكبيرة، وكان الأطفال يجلسون حولها بشغف. ومع الوقت تعلم الأطفال الحروف والكلمات، وصاروا يحكون القصص لأهلهم في البيوت. وبعد عام كامل، أصبحت المملكة كلها تحب القراءة، وقالت الملكة إن أجمل كنز في القلعة ليس الذهب، بل العقول المتعلمة."
+},
+{
+emoji:"🐢",
+image:"images/turtle-hare.jpg",
+age:"older",
+title:"السلحفاة والأرنب في السباق",
+text:"في يوم صيفي جميل، أعلن الأرنب السريع في الغابة أنه أسرع حيوان فيها، ولا يوجد من يستطيع اللحاق به. ضحكت السلحفاة الهادئة وقالت: هل تقبل أن نتسابق حتى الشجرة الكبيرة على طرف الوادي؟ وافق الأرنب بثقة كبيرة، ووقف الجميع يشجعون المتسابقين. انطلق الأرنب كالسهم وتجاوز الحقول والتلال، ثم شعر بالتعب فاستلقى تحت ظل شجرة ليستريح قليلاً. ظن أنه متقدم بمسافة كبيرة، فنام لفترة طويلة دون أن يدري. أما السلحفاة فكانت تمشي بخطوات ثابتة ولا تتوقف، حتى وصلت إلى الشجرة الكبيرة قبل أن يستيقظ الأرنب. استيقظ الأرنب مذعوراً ليجد السلحفاة تنتظره وتبتسم بهدوء. فهم الأرنب أن الغرور قد يُسقط صاحبه، وأن المثابرة تنتصر دائماً على السرعة وحدها."
+},
+{
+emoji:"🌳",
+image:"images/generous-tree.jpg",
+age:"older",
+title:"الشجرة الكريمة",
+text:"كانت في وسط القرية شجرة كبيرة عمرها مئات السنين، وكانت تعطي ظلها وثمارها لكل من يمر بها. كان الأطفال يجلسون تحتها في الصيف يحكون القصص، والعصافير تبني أعشاشها بين أغصانها العالية. ذات يوم جاء ولد صغير اسمه سامر، وكان يحمل سلة فارغة ويريد أن يجمع الثمار الساقطة على الأرض. لاحظ سامر أن بعض الأطفال كانوا يكسرون الأغصان الصغيرة لأنهم يريدون الثمار بسرعة، فحزن كثيراً. جلس سامر تحت الشجرة وقال لها بصوت هادئ: أعتذر عما فعله الآخرون، وسأعتني بك كما تعتنين بنا. أخذ سامر يجمع الثمار الساقطة فقط دون أن يمس الأغصان، وعلّم أصدقاءه أن يفعلوا مثله. وبعد أيام، شعرت الشجرة بالفرح، فأسقطت لهم أجمل ثمارها في سلاله. عرف الجميع أن الكرم يبدأ بالاحترام، وأن من يحافظ على الخير ينال منه أكثر."
+}
+];
+
+const grid=document.getElementById("grid");
+const statusEl=document.getElementById("status");
+const reader=document.getElementById("reader");
+const readerBox=document.getElementById("readerBox");
+const LAST_KEY="kingdom_last_story";
+
+let session=0;
+let sentences=[];
+let sentenceIndex=0;
+let currentFilter=null;
+
+function setStatus(message){
+ statusEl.textContent=message;
+}
+
+function splitSentences(text){
+ return text.split(/(?<=[.!؟?،,])\s+/).map(s=>s.trim()).filter(Boolean);
+}
+
+function render(filter=null){
+ grid.innerHTML="";
+
+ stories.forEach((story,index)=>{
+  if(filter && story.age!==filter)return;
+
+  const card=document.createElement("article");
+  card.className="card";
+  card.tabIndex=0;
+  card.setAttribute("role","button");
+  card.dataset.index=index;
+
+  if(localStorage.getItem(LAST_KEY)==index){
+   card.classList.add("last");
+  }
+
+  const ageLabel=story.age==="young"?"3 - 6 سنوات":"7 - 13 سنة";
+
+  card.innerHTML=`
+   <div class="art">
+    <img src="${story.image}" alt="${story.title}" loading="lazy">
+   </div>
+   <h2>${story.emoji} ${story.title}</h2>
+   <span class="age-badge">${ageLabel}</span>
+  `;
+
+  const img=card.querySelector("img");
+  img.addEventListener("error",()=>{
+    img.alt="تعذر تحميل صورة القصة";
+  });
+
+  grid.appendChild(card);
+ });
+}
+
+function openStory(index){
+ const story=stories[index];
+
+ readerBox.innerHTML=`
+  <button class="btn close-btn" id="closeBtn" aria-label="إغلاق">✖ إغلاق</button>
+  <div class="art">
+   <img src="${story.image}" alt="${story.title}">
   </div>
-
-  <div class="toolbar">
-    <button class="btn" id="pauseBtn">⏸ إيقاف مؤقت</button>
-    <button class="btn" id="resumeBtn">▶ استئناف</button>
-    <button class="btn" id="stopBtn">⏹ إيقاف</button>
+  <h2 id="readerTitle">${story.emoji} ${story.title}</h2>
+  <div class="reader-actions">
+   <button class="btn play-btn" id="readerPlay" data-index="${index}">🔊 استمع للقصة</button>
   </div>
+  <p class="reader-text" id="readerText"></p>
+ `;
 
-  <p class="status" id="status" role="status" aria-live="polite"></p>
+ document.getElementById("readerText").textContent=story.text;
 
-  <section class="grid" id="grid"></section>
+ reader.classList.add("open");
+ document.getElementById("closeBtn").focus();
+}
 
-  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
-    <div class="reader-box" id="readerBox"></div>
-  </div>
+function closeReader(){
+ stopSpeech(false);
+ reader.classList.remove("open");
+ setStatus("");
+}
 
-  <script>
-  const stories = [
-    { emoji: "🐰", age: "young", theme: "meadow", title: "الأرنب الصغير والجزرة", text: "كان يا ما كان، في غابة خضراء واسعة، يعيش أرنب صغير اسمه فلفل. كان فلفل يحب الجزر أكثر من أي شيء في العالم. في أحد الصباحات المشمسة، استيقظ فلفل وقرر أن يذهب إلى الحقل البعيد ليبحث عن أجمل جزرة. مشى فلفل طويلاً بين الزهور والأشجار، وكان يقفز فرحاً كلما رأى لوناً برتقالياً في الأرض. وفي الطريق التقى بالسنجابة سلوى التي قالت له: هل تبحث عن الجزر يا فلفل؟ ضحك الأرنب وقال نعم، فأشارت السنجابة نحو حقل كبير مليء بالجزر. وصل فلفل إلى الحقل ووجد جزرة كبيرة ولامعة، فجرها بحذر وشكر السنجابة. ومن يومها تعلم فلفل أن الصديق الطيب يدل صاحبه على الخير دائماً." },
-    { emoji: "🌞", age: "young", theme: "sky", title: "الشمس والقمر يتحدثان", text: "في يوم من الأيام، التقت الشمس بالقمر في السماء الواسعة. قالت الشمس بفرح: صباح الخير أيها القمر الجميل! ابتسم القمر وقال: صباح النور يا شمس، أراك دائماً تشرقين وتضيئين الدنيا. ضحكت الشمس وقالت: وأنت تأتي في الليل لتحرس الأطفال وهم نائمون. تبادلا الحكايات عن الناس والحيوانات والأشجار. قال القمر إنه يحب مراقبة الأطفال وهم يحلمون بأحلامهم الجميلة. وقالت الشمس إنها تحب رؤية الأطفال يلعبون في الحدائق تحت أشعتها الدافئة. ثم قررا أن يبقى كل منهما في وقته، فلا يتعب أحدهما الآخر. وهكذا يتعاون النور والظلام ليجعلا العالم مكاناً جميلاً لكل الناس." },
-    { emoji: "🐘", age: "young", theme: "forest", title: "الفيل الكبير الطيب", text: "عاش في إحدى الغابات فيل كبير اسمه بندق، وكان جسمه ضخماً لكن قلبه أكبر منه بكثير. كل صباح كان بندق يمشي بين أصدقائه ليسألهم إن كانوا يحتاجون إلى مساعدة. في يوم حار، جاء السنجاب الصغير يبكي لأن حقيبته المليئة بالجوز ثقيلة جداً ولا يستطيع حملها إلى بيته. ابتسم بندق وقال لا تقلق، سأحملها لك بخرطومي. وصلا معاً إلى بيت السنجاب، ففرح الصغير وقدم لبندق حبة جوز كبيرة شكراً له. بعد قليل جاء القرد يبحث عن كرته التي ضاعت بين الشجر، فساعده بندق في إيجادها بسرعة. عرف الجميع أن المساعدة لا تحتاج إلى قوة كبيرة، بل تحتاج إلى قلب يحب الآخرين." },
-    { emoji: "🐱", age: "young", theme: "garden", title: "القطة الشجاعة لولو", text: "كانت القطة لولو صغيرة الحجم، لكنها كانت شجاعة جداً. كانت تحب أن تتسلق الأشجار وتكتشف الأماكن الجديدة في الحديقة. في صباح مشمس، لاحظت لولو فراشة ملونة جميلة تطير حولها، فتبعتها بخفة حتى وصلت إلى شجرة عالية. وبينما كانت الفراشة تحلق بين الأغصان، علقت أجنحتها في غصن رفيع ولم تستطع الطيران. نظرت لولو إلى الأعلى وقالت في نفسها: لا تخافي يا فراشة، سأساعدك. تسلقت الشجرة ببطء وحذر، وأمسكت الغصن بمخالبها الصغيرة، ثم فكّت الفراشة برفق. طارت الفراشة فرحة وحلقت حول لولو تشكرها. ومنذ ذلك اليوم عرف الجميع في الحديقة أن الشجاعة الحقيقية هي أن تساعد من يحتاجك، حتى وأنت خائف قليلاً." },
-    { emoji: "🌧️", age: "young", theme: "rain", title: "المطر الصديق", text: "في صباح غائم، نظرت ريمة من النافذة فرأت السماء رمادية والغيوم تتحرك ببطء. فجأة بدأت قطرات صغيرة تنزل على الأرض، فصفّقت ريمة بيديها وقالت لأمها: انظري يا أمي، المطر جاء أخيراً! خرجت ريمة إلى الحديقة مع أمها، ولبست معطفها الأصفر ومعها مظلتها الملونة. كانت قطرات المطر تلمس الزهور فتصبح أكثر إشراقاً، وتملأ الحفر الصغيرة بالماء العذب. قالت الأم إن المطر يساعد الأشجار على النمو، ويروي العصافير الصغيرة التي تعطش في الصيف. وقفت ريمة تحت المطر تتأمل الألوان الجميلة التي ظهرت في السماء بعد توقفه. وأدركت أن المطر ليس مزعجاً كما كانت تظن، بل هو صديق يجعل العالم جميلاً ومليئاً بالحياة." },
-    { emoji: "🦉", age: "older", theme: "night", title: "البومة الحكيمة في الغابة", text: "في غابة هادئة تقع خلف الجبل الأخضر، عاشت بومة حكيمة اسمها نورة، وكانت تعرف إجابة كل سؤال يطرحه الحيوانات الصغيرة. ذات مساء، جاء الأرنب والسلحفاة والعصفور الصغير إلى شجرتها الكبيرة، وقال العصفور بقلق: أيتها البومة، تشاجر أصدقاؤنا اليوم بسبب لعبة صغيرة، ولا نعرف كيف نعيد الصفاء بينهم. أغمضت نورة عينيها للحظة ثم فتحتهما وقالت: الصداقة مثل بذرة صغيرة، تحتاج إلى الماء والصبر لتنمو. الصديق الحقيقي هو من يعتذر عندما يخطئ، ومن يسامح عندما يُخطأ إليه. ذهب الحيوانات الصغيرة إلى الحقل ليتحدثوا معاً بهدوء، واعتذر كل واحد منهم للآخر. وقبل أن يغيب القمر، كانوا يضحكون معاً تحت الشجرة الكبيرة، وقد عادت المحبة بينهم أقوى من قبل." },
-    { emoji: "🚀", age: "older", theme: "space", title: "رحلة ياسين إلى القمر", text: "حلم ياسين منذ صغره بأن يصبح رائد فضاء يطير نحو النجوم. كان يقضي ساعات طويلة في غرفته يقرأ عن الكواكب والمجرات، ويرسم صواريخ على الأوراق. في أحد الأيام، قرر أن يصنع صاروخاً حقيقياً من الكرتون والأنابيب الفارغة، واستعان بجده الذي كان يعرف الكثير عن الأشياء القديمة. عمل ياسين مع جده لأسابيع، يقص الكرتون ويلون الأجنحة ويثبت النوافذ الصغيرة. وفي المساء الذي انتهى فيه الصاروخ، جلس ياسين على سطح المنزل ينظر إلى القمر المنير. قال له جده: الحلم يبدأ بخطوة صغيرة على الأرض، ثم يكبر مع كل محاولة. ابتسم ياسين وأغمض عينيه، وتخيل نفسه يسبح بين النجوم، ويرسل التحية إلى الأرض. وتعلم أن الاجتهاد والصبر هما الوقود الحقيقي لأي رحلة، مهما كانت بعيدة." },
-    { emoji: "🏰", age: "older", theme: "castle", title: "قلعة الكتب والأميرة لينا", text: "في مملكة بعيدة، كانت هناك قلعة عجيبة مليئة بالكتب من كل الألوان والأحجام. كانت كل غرفة فيها تحمل كتباً عن موضوع مختلف، فغرفة للحكايات، وغرفة للعلوم، وغرفة للرحلات حول العالم. عاشت في تلك القلعة أميرة صغيرة اسمها لينا، وكانت تحب القراءة أكثر من اللعب. لكنها لاحظت أن كثيراً من أطفال المملكة لا يعرفون القراءة جيداً، فقررت أن تشاركهم ما تعلمته. بدأت لينا تقرأ لهم كل أسبوع كتاباً جديداً في الحديقة الكبيرة، وكان الأطفال يجلسون حولها بشغف. ومع الوقت تعلم الأطفال الحروف والكلمات، وصاروا يحكون القصص لأهلهم في البيوت. وبعد عام كامل، أصبحت المملكة كلها تحب القراءة، وقالت الملكة إن أجمل كنز في القلعة ليس الذهب، بل العقول المتعلمة." },
-    { emoji: "🐢", age: "older", theme: "road", title: "السلحفاة والأرنب في السباق", text: "في يوم صيفي جميل، أعلن الأرنب السريع في الغابة أنه أسرع حيوان فيها، ولا يوجد من يستطيع اللحاق به. ضحكت السلحفاة الهادئة وقالت: هل تقبل أن نتسابق حتى الشجرة الكبيرة على طرف الوادي؟ وافق الأرنب بثقة كبيرة، ووقف الجميع يشجعون المتسابقين. انطلق الأرنب كالسهم وتجاوز الحقول والتلال، ثم شعر بالتعب فاستلقى تحت ظل شجرة ليستريح قليلاً. ظن أنه متقدم بمسافة كبيرة، فنام لفترة طويلة دون أن يدري. أما السلحفاة فكانت تمشي بخطوات ثابتة ولا تتوقف، حتى وصلت إلى الشجرة الكبيرة قبل أن يستيقظ الأرنب. استيقظ الأرنب مذعوراً ليجد السلحفاة تنتظره وتبتسم بهدوء. فهم الأرنب أن الغرور قد يُسقط صاحبه، وأن المثابرة تنتصر دائماً على السرعة وحدها." },
-    { emoji: "🌳", age: "older", theme: "tree", title: "الشجرة الكريمة", text: "كانت في وسط القرية شجرة كبيرة عمرها مئات السنين، وكانت تعطي ظلها وثمارها لكل من يمر بها. كان الأطفال يجلسون تحتها في الصيف يحكون القصص، والعصافير تبني أعشاشها بين أغصانها العالية. ذات يوم جاء ولد صغير اسمه سامر، وكان يحمل سلة فارغة ويريد أن يجمع الثمار الساقطة على الأرض. لاحظ سامر أن بعض الأطفال كانوا يكسرون الأغصان الصغيرة لأنهم يريدون الثمار بسرعة، فحزن كثيراً. جلس سامر تحت الشجرة وقال لها بصوت هادئ: أعتذر عما فعله الآخرون، وسأعتني بك كما تعتنين بنا. أخذ سامر يجمع الثمار الساقطة فقط دون أن يمس الأغصان، وعلّم أصدقاءه أن يفعلوا مثله. وبعد أيام، شعرت الشجرة بالفرح، فأسقطت لهم أجمل ثمارها في سلاله. عرف الجميع أن الكرم يبدأ بالاحترام، وأن من يحافظ على الخير ينال منه أكثر." }
-  ];
+function speakNext(id){
+ if(id!==session)return;
 
-  const grid = document.getElementById("grid");
-  const statusEl = document.getElementById("status");
-  const voiceSelect = document.getElementById("voiceSelect");
-  const reader = document.getElementById("reader");
-  const readerBox = document.getElementById("readerBox");
-  const LAST_KEY = "kingdom_last_story";
+ if(sentenceIndex>=sentences.length){
+  setStatus("انتهت القصة 🎉");
+  return;
+ }
 
-  // ضبط الصوت ليكون ناعماً ومناسباً للأطفال
-  const VOICE_SETTINGS = { rate: 0.8, pitch: 1.25 };
-  // أسماء أصوات نسائية عربية شائعة على الأجهزة
-  const FEMALE_HINTS = /hoda|female|woman|salma|laila|noura|نورا|هدى|سلمى|ليلى|maryam|مريم|zeina/i;
-  const MALE_HINTS = /naayf|male|man|maged|فهد|ناصر/i;
+ if(!("speechSynthesis" in window)){
+  setStatus("متصفحك لا يدعم القراءة الصوتية");
+  return;
+ }
 
-  let session = 0;
-  let sentences = [];
-  let sentenceIndex = 0;
-  // null تعني عرض جميع القصص عند فتح الصفحة
-  let currentFilter = null;
-  let fontLarge = localStorage.getItem("kingdom_font") === "large";
+ const utterance=new SpeechSynthesisUtterance(sentences[sentenceIndex]);
+ utterance.lang="ar-SA";
+ utterance.rate=.8;
+ utterance.pitch=1.25;
 
-  function setStatus(msg) { statusEl.textContent = msg; }
+ utterance.onend=()=>{
+  if(id!==session)return;
+  sentenceIndex++;
+  speakNext(id);
+ };
 
-  function splitSentences(text) {
-    return text.split(/(?<=[.!؟?،,])\s+/).map(s => s.trim()).filter(Boolean);
+ utterance.onerror=(event)=>{
+  if(id!==session)return;
+  if(event.error!=="interrupted" && event.error!=="canceled"){
+   setStatus("تعذر تشغيل الصوت، حاول مرة أخرى");
   }
+ };
 
-  // عرض بطاقات القصص: كل بطاقة تعرض رسمة تعبّر عن القصة
-  function render(filter = null) {
-    grid.innerHTML = "";
-    stories.forEach((story, i) => {
-      if (filter && story.age !== filter) return;
-      const card = document.createElement("article");
-      card.className = "card";
-      card.tabIndex = 0;
-      card.setAttribute("role", "button");
-      card.dataset.index = i;
-      if (localStorage.getItem(LAST_KEY) == i) card.classList.add("last");
-      const ageLabel = story.age === "young" ? "3 - 6 سنوات" : "7 - 13 سنة";
-      card.innerHTML = `
-        <div class="art" data-theme="${story.theme}" aria-hidden="true"></div>
-        <h2>${story.emoji} ${story.title}</h2>
-        <span class="age-badge">${ageLabel}</span>
-      `;
-      grid.appendChild(card);
-    });
-  }
+ speechSynthesis.speak(utterance);
+}
 
-  // فتح نافذة القصة عند الضغط على البطاقة، وزر الاستماع في الأعلى
-  function openStory(index) {
-    const story = stories[index];
-    readerBox.innerHTML = `
-      <button class="btn close-btn" id="closeBtn" aria-label="إغلاق">✖</button>
-      <div class="art" data-theme="${story.theme}" aria-hidden="true"></div>
-      <h2 id="readerTitle">${story.emoji} ${story.title}</h2>
-      <div class="reader-actions">
-        <button class="btn play-btn" id="readerPlay" data-index="${index}">🔊 استمع للقصة</button>
-      </div>
-      <p class="reader-text ${fontLarge ? "big" : ""}" id="readerText">${story.text}</p>
-    `;
-    reader.classList.add("open");
-    document.getElementById("closeBtn").focus();
-  }
+function stopSpeech(showMessage=true){
+ session++;
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ if(showMessage)setStatus("تم الإيقاف ⏹");
+}
 
-  function closeReader() {
-    stopSpeech(false);
-    reader.classList.remove("open");
-    setStatus("");
-  }
+function playStory(index){
+ stopSpeech(false);
+ const id=session;
 
-  function getArabicVoices() {
-    return speechSynthesis.getVoices().filter(v => v.lang.startsWith("ar"));
-  }
+ localStorage.setItem(LAST_KEY,index);
+ sentences=splitSentences(stories[index].text);
+ sentenceIndex=0;
 
-  function loadVoices() {
-    const voices = getArabicVoices();
-    voiceSelect.innerHTML = "";
-    if (voices.length === 0) {
-      const opt = document.createElement("option");
-      opt.textContent = "لا توجد أصوات عربية";
-      voiceSelect.appendChild(opt);
-      return;
-    }
-    // ترتيب الأصوات: النسائية أولاً، والرجالية في الآخر
-    const sorted = [...voices].sort((a, b) => {
-      const score = v => FEMALE_HINTS.test(v.name) ? 0 : MALE_HINTS.test(v.name) ? 2 : 1;
-      return score(a) - score(b);
-    });
-    sorted.forEach(v => {
-      const opt = document.createElement("option");
-      opt.value = voices.indexOf(v);
-      opt.textContent = v.name + (FEMALE_HINTS.test(v.name) ? " (نسائي)" : "");
-      voiceSelect.appendChild(opt);
-    });
-    const saved = localStorage.getItem("kingdom_voice");
-    if (saved !== null && voices[saved]) {
-      voiceSelect.value = saved;
-    } else {
-      // الاختيار الافتراضي: أول صوت نسائي متاح
-      const female = voices.findIndex(v => FEMALE_HINTS.test(v.name));
-      if (female !== -1) voiceSelect.value = female;
-    }
-  }
+ setStatus("جارٍ القراءة: "+stories[index].title);
+ render(currentFilter);
+ speakNext(id);
+}
 
-  function getSelectedVoice() {
-    return getArabicVoices()[voiceSelect.value] || null;
-  }
+function pauseSpeech(){
+ if("speechSynthesis" in window && speechSynthesis.speaking){
+  speechSynthesis.pause();
+  setStatus("تم الإيقاف المؤقت ⏸");
+ }
+}
 
-  function speakNext(sid) {
-    if (sid !== session) return;
-    if (sentenceIndex >= sentences.length) {
-      setStatus("انتهت القصة 🎉");
-      return;
-    }
-    const u = new SpeechSynthesisUtterance(sentences[sentenceIndex]);
-    u.lang = "ar-SA";
-    u.rate = VOICE_SETTINGS.rate;
-    u.pitch = VOICE_SETTINGS.pitch;
-    const voice = getSelectedVoice();
-    if (voice) u.voice = voice;
+function resumeSpeech(){
+ if("speechSynthesis" in window && speechSynthesis.paused){
+  speechSynthesis.resume();
+  setStatus("نستأنف القراءة ▶");
+ }
+}
 
-    u.onend = () => {
-      if (sid !== session) return;
-      sentenceIndex++;
-      speakNext(sid);
-    };
-    u.onerror = (e) => {
-      if (sid !== session) return;
-      if (e.error === "interrupted" || e.error === "canceled") return;
-      setStatus("تعذّر تشغيل الصوت، حاول مرة أخرى");
-    };
-    speechSynthesis.speak(u);
-  }
+grid.addEventListener("click",event=>{
+ const card=event.target.closest(".card");
+ if(card)openStory(Number(card.dataset.index));
+});
 
-  function stopSpeech(showMessage = true) {
-    session++;
-    speechSynthesis.cancel();
-    if (showMessage) setStatus("تم الإيقاف ⏹");
-  }
+grid.addEventListener("keydown",event=>{
+ const card=event.target.closest(".card");
+ if(card && (event.key==="Enter" || event.key===" ")){
+  event.preventDefault();
+  openStory(Number(card.dataset.index));
+ }
+});
 
-  function playStory(index) {
-    stopSpeech(false);
-    const sid = session;
-    localStorage.setItem(LAST_KEY, index);
-    sentences = splitSentences(stories[index].text);
-    sentenceIndex = 0;
-    setStatus("جارٍ القراءة: " + stories[index].title);
-    render(currentFilter);
-    speakNext(sid);
-  }
+reader.addEventListener("click",event=>{
+ if(event.target===reader || event.target.closest("#closeBtn")){
+  closeReader();
+  return;
+ }
 
-  function pauseSpeech() {
-    if (!speechSynthesis.speaking) return;
-    speechSynthesis.pause();
-    setStatus("تم الإيقاف المؤقت ⏸");
-  }
+ const playBtn=event.target.closest("#readerPlay");
+ if(playBtn)playStory(Number(playBtn.dataset.index));
+});
 
-  function resumeSpeech() {
-    if (speechSynthesis.paused) {
-      speechSynthesis.resume();
-      setStatus("نستأنف القراءة ▶");
-    }
-  }
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape" && reader.classList.contains("open")){
+  closeReader();
+ }
+});
 
-  // النقر على البطاقة يفتح القصة
-  grid.addEventListener("click", e => {
-    const card = e.target.closest(".card");
-    if (card) openStory(Number(card.dataset.index));
-  });
-  grid.addEventListener("keydown", e => {
-    const card = e.target.closest(".card");
-    if (card && (e.key === "Enter" || e.key === " ")) {
-      e.preventDefault();
-      openStory(Number(card.dataset.index));
-    }
+document.querySelectorAll(".age-filter").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const age=button.dataset.age;
+  currentFilter=currentFilter===age?null:age;
+
+  document.querySelectorAll(".age-filter").forEach(btn=>{
+   const active=btn.dataset.age===currentFilter;
+   btn.classList.toggle("active",active);
+   btn.setAttribute("aria-pressed",active);
   });
 
-  // أزرار داخل نافذة القراءة
-  reader.addEventListener("click", e => {
-    if (e.target === reader || e.target.closest("#closeBtn")) return closeReader();
-    const playBtn = e.target.closest("#readerPlay");
-    if (playBtn) playStory(Number(playBtn.dataset.index));
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && reader.classList.contains("open")) closeReader();
-  });
+  render(currentFilter);
+ });
+});
 
-  // فلتر الأعمار: الضغط على الزر يعرض فئته، والضغط عليه مرة أخرى يعرض الكل
-  document.querySelectorAll(".age-filter").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const age = btn.dataset.age;
-      currentFilter = currentFilter === age ? null : age;
-      document.querySelectorAll(".age-filter").forEach(b => {
-        const active = b.dataset.age === currentFilter;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-pressed", active);
-      });
-      render(currentFilter);
-    });
-  });
+document.getElementById("pauseBtn").addEventListener("click",pauseSpeech);
+document.getElementById("resumeBtn").addEventListener("click",resumeSpeech);
+document.getElementById("stopBtn").addEventListener("click",()=>stopSpeech(true));
 
-  document.getElementById("pauseBtn").addEventListener("click", pauseSpeech);
-  document.getElementById("resumeBtn").addEventListener("click", resumeSpeech);
-  document.getElementById("stopBtn").addEventListener("click", () => stopSpeech(true));
+render();
+</script>
 
-  document.getElementById("fontBtn").addEventListener("click", () => {
-    fontLarge = !fontLarge;
-    localStorage.setItem("kingdom_font", fontLarge ? "large" : "normal");
-    const txt = document.getElementById("readerText");
-    if (txt) txt.classList.toggle("big", fontLarge);
-  });
+<footer style="text-align:center;padding:20px;color:#5b2d90">
+ 🌟 نتمنى لكم قراءة ممتعة في مملكة الحكايات 🌟
+</footer>
 
-  voiceSelect.addEventListener("change", () => {
-    localStorage.setItem("kingdom_voice", voiceSelect.value);
-  });
-
-  speechSynthesis.onvoiceschanged = loadVoices;
-  loadVoices();
-  render();
-  </script>
 </body>
 </html>
