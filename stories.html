@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قصص مملكة الحكايات</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Tahoma", "Arial", sans-serif;
+      background: #fdf8ff;
+      color: #222;
+    }
+    header {
+      background: #5b2d90;
+      color: #fff;
+      text-align: center;
+      padding: 20px 12px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    header a { color: #ffd98a; font-size: 1rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 16px;
+    }
+    .btn {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 16px;
+      font-size: 1.1rem;
+      font-family: inherit;
+      border: 2px solid #5b2d90;
+      border-radius: 12px;
+      background: #fff;
+      color: #5b2d90;
+      cursor: pointer;
+    }
+    .btn:hover { background: #efe4ff; }
+    .btn:focus-visible { outline: 4px solid #ff7a59; outline-offset: 2px; }
+    .btn.active { background: #5b2d90; color: #fff; }
+    select.btn { font-size: 1rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      padding: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border: 3px solid transparent;
+    }
+    .card.last { border-color: #ff7a59; }
+    .emoji { font-size: 3rem; }
+    .card h2 { font-size: 1.25rem; margin: 8px 0; color: #5b2d90; }
+    .card p { font-size: 1.05rem; line-height: 1.7; margin: 0 0 12px; }
+    .age-badge {
+      display: inline-block;
+      font-size: 0.9rem;
+      background: #ffe9a8;
+      border-radius: 10px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    .card .btn { width: 100%; }
+    .status {
+      text-align: center;
+      font-size: 1.1rem;
+      min-height: 1.6em;
+      color: #5b2d90;
+      padding: 0 12px;
+    }
+    .big { font-size: 1.15rem !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>قصص مملكة الحكايات</h1>
+    <a href="index.html">⬅ الصفحة الرئيسية</a>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn age-filter active" data-age="all">الكل</button>
+    <button class="btn age-filter" data-age="young">3 - 6 سنوات</button>
+    <button class="btn age-filter" data-age="older">7 - 13 سنة</button>
+    <button class="btn" id="fontBtn">🔠 تكبير الخط</button>
+    <select id="voiceSelect" class="btn" aria-label="اختر الصوت"></select>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="pauseBtn">⏸ إيقاف مؤقت</button>
+    <button class="btn" id="resumeBtn">▶ استئناف</button>
+    <button class="btn" id="stopBtn">⏹ إيقاف</button>
+  </div>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="grid" id="grid"></section>
+
+  <script>
+  const stories = [
+    { emoji: "🐰", age: "young", title: "الأرنب الصغير والجزرة", text: "كان يا ما كان، في غابة خضراء واسعة، يعيش أرنب صغير اسمه فلفل. كان فلفل يحب الجزر أكثر من أي شيء في العالم. في أحد الصباحات المشمسة، استيقظ فلفل وقرر أن يذهب إلى الحقل البعيد ليبحث عن أجمل جزرة. مشى فلفل طويلاً بين الزهور والأشجار، وكان يقفز فرحاً كلما رأى لوناً برتقالياً في الأرض. وفي الطريق التقى بالسنجابة سلوى التي قالت له: هل تبحث عن الجزر يا فلفل؟ ضحك الأرنب وقال نعم، فأشارت السنجابة نحو حقل كبير مليء بالجزر. وصل فلفل إلى الحقل ووجد جزرة كبيرة ولامعة، فجرها بحذر وشكر السنجابة. ومن يومها تعلم فلفل أن الصديق الطيب يدل صاحبه على الخير دائماً." },
+    { emoji: "🌞", age: "young", title: "الشمس والقمر يتحدثان", text: "في يوم من الأيام، التقت الشمس بالقمر في السماء الواسعة. قالت الشمس بفرح: صباح الخير أيها القمر الجميل! ابتسم القمر وقال: صباح النور يا شمس، أراك دائماً تشرقين وتضيئين الدنيا. ضحكت الشمس وقالت: وأنت تأتي في الليل لتحرس الأطفال وهم نائمون. تبادلا الحكايات عن الناس والحيوانات والأشجار. قال القمر إنه يحب مراقبة الأطفال وهم يحلمون بأحلامهم الجميلة. وقالت الشمس إنها تحب رؤية الأطفال يلعبون في الحدائق تحت أشعتها الدافئة. ثم قررا أن يبقى كل منهما في وقته، فلا يتعب أحدهما الآخر. وهكذا يتعاون النور والظلام ليجعلا العالم مكاناً جميلاً لكل الناس." },
+    { emoji: "🐘", age: "young", title: "الفيل الكبير الطيب", text: "عاش في إحدى الغابات فيل كبير اسمه بندق، وكان جسمه ضخماً لكن قلبه أكبر منه بكثير. كل صباح كان بندق يمشي بين أصدقائه ليسألهم إن كانوا يحتاجون إلى مساعدة. في يوم حار، جاء السنجاب الصغير يبكي لأن حقيبته المليئة بالجوز ثقيلة جداً ولا يستطيع حملها إلى بيته. ابتسم بندق وقال لا تقلق، سأحملها لك بخرطومي. وصلا معاً إلى بيت السنجاب، ففرح الصغير وقدم لبندق حبة جوز كبيرة شكراً له. بعد قليل جاء القرد يبحث عن كرته التي ضاعت بين الشجر، فساعده بندق في إيجادها بسرعة. عرف الجميع أن المساعدة لا تحتاج إلى قوة كبيرة، بل تحتاج إلى قلب يحب الآخرين." },
+    { emoji: "🐱", age: "young", title: "القطة الشجاعة لولو", text: "كانت القطة لولو صغيرة الحجم، لكنها كانت شجاعة جداً. كانت تحب أن تتسلق الأشجار وتكتشف الأماكن الجديدة في الحديقة. في صباح مشمس، لاحظت لولو فراشة ملونة جميلة تطير حولها، فتبعتها بخفة حتى وصلت إلى شجرة عالية. وبينما كانت الفراشة تحلق بين الأغصان، علقت أجنحتها في غصن رفيع ولم تستطع الطيران. نظرت لولو إلى الأعلى وقالت في نفسها: لا تخافي يا فراشة، سأساعدك. تسلقت الشجرة ببطء وحذر، وأمسكت الغصن بمخالبها الصغيرة، ثم فكّت الفراشة برفق. طارت الفراشة فرحة وحلقت حول لولو تشكرها. ومنذ ذلك اليوم عرف الجميع في الحديقة أن الشجاعة الحقيقية هي أن تساعد من يحتاجك، حتى وأنت خائف قليلاً." },
+    { emoji: "🌧️", age: "young", title: "المطر الصديق", text: "في صباح غائم، نظرت ريمة من النافذة فرأت السماء رمادية والغيوم تتحرك ببطء. فجأة بدأت قطرات صغيرة تنزل على الأرض، فصفّقت ريمة بيديها وقالت لأمها: انظري يا أمي، المطر جاء أخيراً! خرجت ريمة إلى الحديقة مع أمها، ولبست معطفها الأصفر ومعها مظلتها الملونة. كانت قطرات المطر تلمس الزهور فتصبح أكثر إشراقاً، وتملأ الحفر الصغيرة بالماء العذب. قالت الأم إن المطر يساعد الأشجار على النمو، ويروي العصافير الصغيرة التي تعطش في الصيف. وقفت ريمة تحت المطر تتأمل الألوان الجميلة التي ظهرت في السماء بعد توقفه. وأدركت أن المطر ليس مزعجاً كما كانت تظن، بل هو صديق يجعل العالم جميلاً ومليئاً بالحياة." },
+    { emoji: "🦉", age: "older", title: "البومة الحكيمة في الغابة", text: "في غابة هادئة تقع خلف الجبل الأخضر، عاشت بومة حكيمة اسمها نورة، وكانت تعرف إجابة كل سؤال يطرحه الحيوانات الصغيرة. ذات مساء، جاء الأرنب والسلحفاة والعصفور الصغير إلى شجرتها الكبيرة، وقال العصفور بقلق: أيتها البومة، تشاجر أصدقاؤنا اليوم بسبب لعبة صغيرة، ولا نعرف كيف نعيد الصفاء بينهم. أغمضت نورة عينيها للحظة ثم فتحتهما وقالت: الصداقة مثل بذرة صغيرة، تحتاج إلى الماء والصبر لتنمو. الصديق الحقيقي هو من يعتذر عندما يخطئ، ومن يسامح عندما يُخطأ إليه. ذهب الحيوانات الصغيرة إلى الحقل ليتحدثوا معاً بهدوء، واعتذر كل واحد منهم للآخر. وقبل أن يغيب القمر، كانوا يضحكون معاً تحت الشجرة الكبيرة، وقد عادت المحبة بينهم أقوى من قبل." },
+    { emoji: "🚀", age: "older", title: "رحلة ياسين إلى القمر", text: "حلم ياسين منذ صغره بأن يصبح رائد فضاء يطير نحو النجوم. كان يقضي ساعات طويلة في غرفته يقرأ عن الكواكب والمجرات، ويرسم صواريخ على الأوراق. في أحد الأيام، قرر أن يصنع صاروخاً حقيقياً من الكرتون والأنابيب الفارغة، واستعان بجده الذي كان يعرف الكثير عن الأشياء القديمة. عمل ياسين مع جده لأسابيع، يقص الكرتون ويلون الأجنحة ويثبت النوافذ الصغيرة. وفي المساء الذي انتهى فيه الصاروخ، جلس ياسين على سطح المنزل ينظر إلى القمر المنير. قال له جده: الحلم يبدأ بخطوة صغيرة على الأرض، ثم يكبر مع كل محاولة. ابتسم ياسين وأغمض عينيه، وتخيل نفسه يسبح بين النجوم، ويرسل التحية إلى الأرض. وتعلم أن الاجتهاد والصبر هما الوقود الحقيقي لأي رحلة، مهما كانت بعيدة." },
+    { emoji: "🏰", age: "older", title: "قلعة الكتب والأميرة لينا", text: "في مملكة بعيدة، كانت هناك قلعة عجيبة مليئة بالكتب من كل الألوان والأحجام. كانت كل غرفة فيها تحمل كتباً عن موضوع مختلف، فغرفة للحكايات، وغرفة للعلوم، وغرفة للرحلات حول العالم. عاشت في تلك القلعة أميرة صغيرة اسمها لينا، وكانت تحب القراءة أكثر من اللعب. لكنها لاحظت أن كثيراً من أطفال المملكة لا يعرفون القراءة جيداً، فقررت أن تشاركهم ما تعلمته. بدأت لينا تقرأ لهم كل أسبوع كتاباً جديداً في الحديقة الكبيرة، وكان الأطفال يجلسون حولها بشغف. ومع الوقت تعلم الأطفال الحروف والكلمات، وصاروا يحكون القصص لأهلهم في البيوت. وبعد عام كامل، أصبحت المملكة كلها تحب القراءة، وقالت الملكة إن أجمل كنز في القلعة ليس الذهب، بل العقول المتعلمة." },
+    { emoji: "🐢", age: "older", title: "السلحفاة والأرنب في السباق", text: "في يوم صيفي جميل، أعلن الأرنب السريع في الغابة أنه أسرع حيوان فيها، ولا يوجد من يستطيع اللحاق به. ضحكت السلحفاة الهادئة وقالت: هل تقبل أن نتسابق حتى الشجرة الكبيرة على طرف الوادي؟ وافق الأرنب بثقة كبيرة، ووقف الجميع يشجعون المتسابقين. انطلق الأرنب كالسهم وتجاوز الحقول والتلال، ثم شعر بالتعب فاستلقى تحت ظل شجرة ليستريح قليلاً. ظن أنه متقدم بمسافة كبيرة، فنام لفترة طويلة دون أن يدري. أما السلحفاة فكانت تمشي بخطوات ثابتة ولا تتوقف، حتى وصلت إلى الشجرة الكبيرة قبل أن يستيقظ الأرنب. استيقظ الأرنب مذعوراً ليجد السلحفاة تنتظره وتبتسم بهدوء. فهم الأرنب أن الغرور قد يُسقط صاحبه، وأن المثابرة تنتصر دائماً على السرعة وحدها." },
+    { emoji: "🌳", age: "older", title: "الشجرة الكريمة", text: "كانت في وسط القرية شجرة كبيرة عمرها مئات السنين، وكانت تعطي ظلها وثمارها لكل من يمر بها. كان الأطفال يجلسون تحتها في الصيف يحكون القصص، والعصافير تبني أعشاشها بين أغصانها العالية. ذات يوم جاء ولد صغير اسمه سامر، وكان يحمل سلة فارغة ويريد أن يجمع الثمار الساقطة على الأرض. لاحظ سامر أن بعض الأطفال كانوا يكسرون الأغصان الصغيرة لأنهم يريدون الثمار بسرعة، فحزن كثيراً. جلس سامر تحت الشجرة وقال لها بصوت هادئ: أعتذر عما فعله الآخرون، وسأعتني بك كما تعتنين بنا. أخذ سامر يجمع الثمار الساقطة فقط دون أن يمس الأغصان، وعلّم أصدقاءه أن يفعلوا مثله. وبعد أيام، شعرت الشجرة بالفرح، فأسقطت لهم أجمل ثمارها في سلاله. عرف الجميع أن الكرم يبدأ بالاحترام، وأن من يحافظ على الخير ينال منه أكثر." }
+  ];
+
+  const grid = document.getElementById("grid");
+  const statusEl = document.getElementById("status");
+  const voiceSelect = document.getElementById("voiceSelect");
+  const LAST_KEY = "kingdom_last_story";
+
+  // ضبط الصوت ليكون ناعماً ومناسباً للأطفال
+  const VOICE_SETTINGS = { rate: 0.8, pitch: 1.25 };
+  // أسماء أصوات نسائية عربية شائعة على الأجهزة
+  const FEMALE_HINTS = /hoda|female|woman|salma|laila|noura|نورا|هدى|سلمى|ليلى|maryam|مريم|zeina/i;
+  const MALE_HINTS = /naayf|male|man|maged|فهد|ناصر/i;
+
+  let session = 0;
+  let sentences = [];
+  let sentenceIndex = 0;
+  let currentFilter = "all";
+  let fontLarge = localStorage.getItem("kingdom_font") === "large";
+
+  function setStatus(msg) { statusEl.textContent = msg; }
+
+  function splitSentences(text) {
+    return text.split(/(?<=[.!؟?،,])\s+/).map(s => s.trim()).filter(Boolean);
+  }
+
+  function render(filter = "all") {
+    grid.innerHTML = "";
+    stories.forEach((story, i) => {
+      if (filter !== "all" && story.age !== filter) return;
+      const card = document.createElement("article");
+      card.className = "card";
+      if (localStorage.getItem(LAST_KEY) == i) card.classList.add("last");
+      const ageLabel = story.age === "young" ? "3 - 6 سنوات" : "7 - 13 سنة";
+      card.innerHTML = `
+        <div class="emoji" aria-hidden="true">${story.emoji}</div>
+        <span class="age-badge">${ageLabel}</span>
+        <h2>${story.title}</h2>
+        <p class="story-text ${fontLarge ? "big" : ""}">${story.text}</p>
+        <button class="btn play-btn" data-index="${i}">🔊 استمع</button>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function getArabicVoices() {
+    return speechSynthesis.getVoices().filter(v => v.lang.startsWith("ar"));
+  }
+
+  function loadVoices() {
+    const voices = getArabicVoices();
+    voiceSelect.innerHTML = "";
+    if (voices.length === 0) {
+      const opt = document.createElement("option");
+      opt.textContent = "لا توجد أصوات عربية";
+      voiceSelect.appendChild(opt);
+      return;
+    }
+    // ترتيب الأصوات: النسائية أولاً، والرجالية في الآخر
+    const sorted = [...voices].sort((a, b) => {
+      const score = v => FEMALE_HINTS.test(v.name) ? 0 : MALE_HINTS.test(v.name) ? 2 : 1;
+      return score(a) - score(b);
+    });
+    sorted.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = voices.indexOf(v);
+      opt.textContent = v.name + (FEMALE_HINTS.test(v.name) ? " (نسائي)" : "");
+      voiceSelect.appendChild(opt);
+    });
+    const saved = localStorage.getItem("kingdom_voice");
+    if (saved !== null && voices[saved]) {
+      voiceSelect.value = saved;
+    } else {
+      // الاختيار الافتراضي: أول صوت نسائي متاح
+      const female = voices.findIndex(v => FEMALE_HINTS.test(v.name));
+      if (female !== -1) voiceSelect.value = female;
+    }
+  }
+
+  function getSelectedVoice() {
+    return getArabicVoices()[voiceSelect.value] || null;
+  }
+
+  function speakNext(sid) {
+    if (sid !== session) return;
+    if (sentenceIndex >= sentences.length) {
+      setStatus("انتهت القصة 🎉");
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(sentences[sentenceIndex]);
+    u.lang = "ar-SA";
+    u.rate = VOICE_SETTINGS.rate;
+    u.pitch = VOICE_SETTINGS.pitch;
+    const voice = getSelectedVoice();
+    if (voice) u.voice = voice;
+
+    u.onend = () => {
+      if (sid !== session) return;
+      sentenceIndex++;
+      speakNext(sid);
+    };
+    u.onerror = (e) => {
+      if (sid !== session) return;
+      if (e.error === "interrupted" || e.error === "canceled") return;
+      setStatus("تعذّر تشغيل الصوت، حاول مرة أخرى");
+    };
+    speechSynthesis.speak(u);
+  }
+
+  function stopSpeech(showMessage = true) {
+    session++;
+    speechSynthesis.cancel();
+    if (showMessage) setStatus("تم الإيقاف ⏹");
+  }
+
+  function playStory(index) {
+    stopSpeech(false);
+    session++;
+    const sid = session;
+    localStorage.setItem(LAST_KEY, index);
+    sentences = splitSentences(stories[index].text);
+    sentenceIndex = 0;
+    setStatus("جارٍ القراءة: " + stories[index].title);
+    render(currentFilter);
+    speakNext(sid);
+  }
+
+  function pauseSpeech() {
+    if (!speechSynthesis.speaking) return;
+    speechSynthesis.pause();
+    setStatus("تم الإيقاف المؤقت ⏸");
+  }
+
+  function resumeSpeech() {
+    if (speechSynthesis.paused) {
+      speechSynthesis.resume();
+      setStatus("نستأنف القراءة ▶");
+    }
+  }
+
+  grid.addEventListener("click", e => {
+    const btn = e.target.closest(".play-btn");
+    if (btn) playStory(Number(btn.dataset.index));
+  });
+
+  document.querySelectorAll(".age-filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".age-filter").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.age;
+      render(currentFilter);
+    });
+  });
+
+  document.getElementById("pauseBtn").addEventListener("click", pauseSpeech);
+  document.getElementById("resumeBtn").addEventListener("click", resumeSpeech);
+  document.getElementById("stopBtn").addEventListener("click", () => stopSpeech(true));
+
+  document.getElementById("fontBtn").addEventListener("click", () => {
+    fontLarge = !fontLarge;
+    localStorage.setItem("kingdom_font", fontLarge ? "large" : "normal");
+    render(currentFilter);
+  });
+
+  voiceSelect.addEventListener("change", () => {
+    localStorage.setItem("kingdom_voice", voiceSelect.value);
+  });
+
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+  render();
+</script>
+
+
+
+    
