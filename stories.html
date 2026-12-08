@@ -225,4 +225,173 @@
   function openStory(index) {
     const story = stories[index];
     readerBox.innerHTML = `
-      <button class="btn close-btn" id="closeBtn" aria
+      <button class="btn close-btn" id="closeBtn" aria-label="إغلاق">✖</button>
+      <div class="art" data-theme="${story.theme}" aria-hidden="true"></div>
+      <h2 id="readerTitle">${story.emoji} ${story.title}</h2>
+      <div class="reader-actions">
+        <button class="btn play-btn" id="readerPlay" data-index="${index}">🔊 استمع للقصة</button>
+      </div>
+      <p class="reader-text ${fontLarge ? "big" : ""}" id="readerText">${story.text}</p>
+    `;
+    reader.classList.add("open");
+    document.getElementById("closeBtn").focus();
+  }
+
+  function closeReader() {
+    stopSpeech(false);
+    reader.classList.remove("open");
+    setStatus("");
+  }
+
+  function getArabicVoices() {
+    return speechSynthesis.getVoices().filter(v => v.lang.startsWith("ar"));
+  }
+
+  function loadVoices() {
+    const voices = getArabicVoices();
+    voiceSelect.innerHTML = "";
+    if (voices.length === 0) {
+      const opt = document.createElement("option");
+      opt.textContent = "لا توجد أصوات عربية";
+      voiceSelect.appendChild(opt);
+      return;
+    }
+    // ترتيب الأصوات: النسائية أولاً، والرجالية في الآخر
+    const sorted = [...voices].sort((a, b) => {
+      const score = v => FEMALE_HINTS.test(v.name) ? 0 : MALE_HINTS.test(v.name) ? 2 : 1;
+      return score(a) - score(b);
+    });
+    sorted.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = voices.indexOf(v);
+      opt.textContent = v.name + (FEMALE_HINTS.test(v.name) ? " (نسائي)" : "");
+      voiceSelect.appendChild(opt);
+    });
+    const saved = localStorage.getItem("kingdom_voice");
+    if (saved !== null && voices[saved]) {
+      voiceSelect.value = saved;
+    } else {
+      // الاختيار الافتراضي: أول صوت نسائي متاح
+      const female = voices.findIndex(v => FEMALE_HINTS.test(v.name));
+      if (female !== -1) voiceSelect.value = female;
+    }
+  }
+
+  function getSelectedVoice() {
+    return getArabicVoices()[voiceSelect.value] || null;
+  }
+
+  function speakNext(sid) {
+    if (sid !== session) return;
+    if (sentenceIndex >= sentences.length) {
+      setStatus("انتهت القصة 🎉");
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(sentences[sentenceIndex]);
+    u.lang = "ar-SA";
+    u.rate = VOICE_SETTINGS.rate;
+    u.pitch = VOICE_SETTINGS.pitch;
+    const voice = getSelectedVoice();
+    if (voice) u.voice = voice;
+
+    u.onend = () => {
+      if (sid !== session) return;
+      sentenceIndex++;
+      speakNext(sid);
+    };
+    u.onerror = (e) => {
+      if (sid !== session) return;
+      if (e.error === "interrupted" || e.error === "canceled") return;
+      setStatus("تعذّر تشغيل الصوت، حاول مرة أخرى");
+    };
+    speechSynthesis.speak(u);
+  }
+
+  function stopSpeech(showMessage = true) {
+    session++;
+    speechSynthesis.cancel();
+    if (showMessage) setStatus("تم الإيقاف ⏹");
+  }
+
+  function playStory(index) {
+    stopSpeech(false);
+    const sid = session;
+    localStorage.setItem(LAST_KEY, index);
+    sentences = splitSentences(stories[index].text);
+    sentenceIndex = 0;
+    setStatus("جارٍ القراءة: " + stories[index].title);
+    render(currentFilter);
+    speakNext(sid);
+  }
+
+  function pauseSpeech() {
+    if (!speechSynthesis.speaking) return;
+    speechSynthesis.pause();
+    setStatus("تم الإيقاف المؤقت ⏸");
+  }
+
+  function resumeSpeech() {
+    if (speechSynthesis.paused) {
+      speechSynthesis.resume();
+      setStatus("نستأنف القراءة ▶");
+    }
+  }
+
+  // النقر على البطاقة يفتح القصة
+  grid.addEventListener("click", e => {
+    const card = e.target.closest(".card");
+    if (card) openStory(Number(card.dataset.index));
+  });
+  grid.addEventListener("keydown", e => {
+    const card = e.target.closest(".card");
+    if (card && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      openStory(Number(card.dataset.index));
+    }
+  });
+
+  // أزرار داخل نافذة القراءة
+  reader.addEventListener("click", e => {
+    if (e.target === reader || e.target.closest("#closeBtn")) return closeReader();
+    const playBtn = e.target.closest("#readerPlay");
+    if (playBtn) playStory(Number(playBtn.dataset.index));
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && reader.classList.contains("open")) closeReader();
+  });
+
+  // فلتر الأعمار: الضغط على الزر يعرض فئته، والضغط عليه مرة أخرى يعرض الكل
+  document.querySelectorAll(".age-filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const age = btn.dataset.age;
+      currentFilter = currentFilter === age ? null : age;
+      document.querySelectorAll(".age-filter").forEach(b => {
+        const active = b.dataset.age === currentFilter;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active);
+      });
+      render(currentFilter);
+    });
+  });
+
+  document.getElementById("pauseBtn").addEventListener("click", pauseSpeech);
+  document.getElementById("resumeBtn").addEventListener("click", resumeSpeech);
+  document.getElementById("stopBtn").addEventListener("click", () => stopSpeech(true));
+
+  document.getElementById("fontBtn").addEventListener("click", () => {
+    fontLarge = !fontLarge;
+    localStorage.setItem("kingdom_font", fontLarge ? "large" : "normal");
+    const txt = document.getElementById("readerText");
+    if (txt) txt.classList.toggle("big", fontLarge);
+  });
+
+  voiceSelect.addEventListener("change", () => {
+    localStorage.setItem("kingdom_voice", voiceSelect.value);
+  });
+
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+  render();
+  </script>
+</body>
+</html>
